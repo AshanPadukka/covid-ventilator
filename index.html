@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapidly Manufacture-able Ventilator for Respiratory Emergencies | Padukka &amp; Wijethunge, 2022</title>
+<meta name="description" content="Research on the design, development, and validation of a rapidly manufacturable mechanical ventilator prototype for respiratory emergencies, developed at the University of Sri Jayewardenepura during the COVID-19 pandemic.">
+<meta name="author" content="Ashan Padukka, Akila Wijethunge">
+<meta name="keywords" content="ventilator, mechanical ventilation, COVID-19, respiratory emergency, ARDS, PID control, Sri Lanka, low-cost ventilator, medical device, pressure control ventilation, volume control ventilation, PEEP, IoT, remote monitoring, biomedical engineering">
+<meta name="robots" content="index, follow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#1a3a5c;--accent:#2a6496;--bg:#fafafa;--card:#fff;--text:#222;--muted:#6b7280;--border:#e5e7eb;--serif:'Georgia','Times New Roman',serif;--sans:'Segoe UI','Helvetica Neue',Arial,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--serif);color:var(--text);background:var(--bg);line-height:1.8;font-size:16px}
+nav{position:sticky;top:0;z-index:100;background:var(--primary);padding:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+nav .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav a{color:#e2e8f0;text-decoration:none;padding:14px 16px;font-family:var(--sans);font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s;letter-spacing:.3px}
+nav a:hover,nav a.active{background:var(--accent);color:#fff}
+.container{max-width:820px;margin:0 auto;padding:20px 24px 60px}
+.paper-header{text-align:center;padding:50px 20px 40px;border-bottom:3px double var(--border);margin-bottom:40px}
+.paper-header h1{font-size:1.8em;color:var(--primary);line-height:1.35;margin-bottom:14px;font-weight:700}
+.paper-header .authors{font-size:1.05em;color:var(--muted);margin-bottom:6px;font-style:italic}
+.paper-header .affiliation{font-size:.9em;color:var(--muted)}
+.paper-header .degree{font-size:.85em;color:var(--muted);margin-top:4px}
+.citation-block{background:#f0f4f8;border-left:4px solid var(--accent);padding:14px 18px;margin-bottom:30px;border-radius:0 6px 6px 0;font-size:.82em;color:#4a5568;line-height:1.6}
+.citation-block strong{color:var(--primary);font-family:var(--sans)}
+.cite-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:24px;margin:30px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cite-box h3{font-family:var(--sans);color:var(--primary);font-size:1em;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.cite-box pre{background:#f7f9fb;padding:14px;border-radius:4px;font-size:.8em;overflow-x:auto;white-space:pre-wrap;word-wrap:break-word;line-height:1.6;border:1px solid var(--border);margin-bottom:12px;font-family:'Consolas','Monaco',monospace}
+.cite-box button{background:var(--accent);color:#fff;border:none;padding:6px 16px;border-radius:4px;cursor:pointer;font-size:.8em;font-family:var(--sans);margin-right:8px;margin-bottom:6px;transition:background .2s}
+.cite-box button:hover{background:var(--primary)}
+section{margin-bottom:40px;padding-top:10px}
+section h2{font-family:var(--sans);color:var(--primary);font-size:1.45em;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:20px;font-weight:700}
+section h3{font-family:var(--sans);color:#2d3748;font-size:1.15em;margin:22px 0 10px;font-weight:600}
+section h4{font-family:var(--sans);color:#4a5568;font-size:1em;margin:16px 0 8px;font-weight:600}
+p{margin-bottom:14px;text-align:justify}
+ul,ol{margin:10px 0 16px 28px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.9em}
+table caption{font-weight:700;margin-bottom:8px;text-align:left;font-family:var(--sans);color:var(--primary)}
+th{background:var(--primary);color:#fff;padding:10px 12px;text-align:left;font-family:var(--sans);font-weight:600;font-size:.85em}
+td{padding:9px 12px;border-bottom:1px solid var(--border)}
+tr:nth-child(even){background:#f7f9fb}
+.eq{background:#f7f9fb;padding:12px 18px;margin:14px 0;border-left:3px solid var(--accent);font-style:italic;font-size:.95em;overflow-x:auto}
+.fig-desc{background:#f9fafb;border:1px solid var(--border);border-radius:6px;padding:14px;margin:16px 0;font-size:.88em;color:#4a5568;text-align:center;font-style:italic}
+footer{text-align:center;padding:30px 20px;border-top:2px solid var(--border);color:var(--muted);font-size:.82em;font-family:var(--sans)}
+.back-top{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#fff;border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;display:none;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:background .2s}
+.back-top:hover{background:var(--primary)}
+@media(max-width:768px){
+ .container{padding:16px 14px 40px}
+ .paper-header h1{font-size:1.35em}
+ nav a{padding:12px 10px;font-size:12px}
+ table{font-size:.8em}
+ th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<nav><div class="nav-inner">
+<a href="#abstract">Abstract</a>
+<a href="#introduction">Introduction</a>
+<a href="#methodology">Methodology</a>
+<a href="#results">Results</a>
+<a href="#discussion">Discussion</a>
+<a href="#conclusion">Conclusion</a>
+<a href="#references">References</a>
+<a href="#cite">Cite</a>
+</div></nav>
+
+<div class="container">
+<header class="paper-header">
+<h1>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</h1>
+<p class="authors">Ashan Padukka &amp; Akila Wijethunge</p>
+<p class="affiliation">Department of Materials and Mechanical Technology, Faculty of Technology<br>University of Sri Jayewardenepura, Sri Lanka</p>
+<p class="degree">B.Eng.Tech. (Hons) in Mechatronics Technology &bull; May 2022</p>
+</header>
+
+<div class="cite-box" id="cite">
+<h3>&#128203; How to Cite This Paper</h3>
+<p style="font-size:.88em;color:#4a5568;margin-bottom:10px"><strong>APA Format:</strong></p>
+<pre id="apa-cite">Padukka, A., &amp; Wijethunge, A. (2022). Rapidly Manufacture-able Ventilator for Respiratory Emergencies [Bachelor's thesis, University of Sri Jayewardenepura]. Department of Materials and Mechanical Technology.</pre>
+<button onclick="copyText('apa-cite')">Copy APA</button>
+<p style="font-size:.88em;color:#4a5568;margin:10px 0"><strong>BibTeX Format:</strong></p>
+<pre id="bib-cite">@mastersthesis{padukka2022ventilator,
+  title={Rapidly Manufacture-able Ventilator for Respiratory Emergencies},
+  author={Padukka, Ashan and Wijethunge, Akila},
+  year={2022},
+  school={University of Sri Jayewardenepura},
+  department={Materials and Mechanical Technology},
+  type={Bachelor's Thesis}
+}</pre>
+<button onclick="copyText('bib-cite')">Copy BibTeX</button>
+</div>
+
+<section id="abstract">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>Abstract</h2>
+<p>A ventilator is a machine that provides mechanical ventilation by moving breathable air into and out of the lungs. Patients with underlying lung disease may develop respiratory failure under a variety of challenges and can be supported by mechanical ventilation. The same condition occurred due to the COVID-19 global epidemic, which was the major motivation that helped to begin this research.</p>
+<p>This research is conducted to advocate the manufacturability of mechanical ventilators in Sri Lanka. It suggests developing a prototype of a simple and well-functioned ventilator with reduced cost for respiratory emergencies. The system also combines IoT and machine learning processes with the respiratory functions of the ventilator for auto-tuning progress and remote monitoring.</p>
+<p>The suggested prototype ventilator is capable of working under safety features to prevent barotrauma. As a significant improvement, it introduces a web-based remote controlling system to change parameters of the ventilator and monitor the states of the patient. The web-based remote monitoring system is particularly effective for pandemic situations like COVID-19.</p>
+<p><strong>Keywords:</strong> ventilator, mechanical ventilation, COVID-19, asthma, pulmonary disease, PID control, IoT, respiratory emergency, ARDS, low-cost medical device</p>
+</section>
+
+<section id="introduction">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>1. Introduction</h2>
+
+<h3>1.1 Global Impact of COVID-19</h3>
+<p>Encountering pandemic outbreaks is a challenge faced by the globe, with several pandemic conditions occurring throughout history such as the Asian flu in 1957 and Spanish flu in 1918. The COVID-19 pandemic is considered the most recent pandemic, spreading within most countries rapidly. The starting point was Wuhan City in Hubei Province of China, declared on 31st December 2019. This disease was named the 'Novel Corona Virus' on 7th January 2020. On 30th January, the condition became a Public Health Emergency of International Concern (PHIEC) declared by the WHO, and was stated as a global pandemic on 11th March 2020.</p>
+
+<h3>1.2 Local Impact of COVID-19 and Motivation</h3>
+<p>The pandemic spread to 11 countries with 2798 confirmed cases and 80 deaths by 27th January 2020. The pandemic reached Sri Lanka and the first case was found on 27th January 2020 through a Chinese national tourist. Another five cases were found by 28th January 2020, and total reported cases grew to 122 with 2 deaths. By July 2020, the total reached 2814 (951 imported, 1833 local cases).</p>
+<p>As a developing country, Sri Lanka's health sector faced many challenges including deficiency of PPE, medicine, health equipment, and lack of ECU beds. Until the invention of a vaccine, the only way to protect lives from COVID-related Acute Respiratory Distress Syndrome (ARDS) was ventilator support. Shortage of medical ventilators was a critical issue, motivating this research to evaluate locally developing ventilators.</p>
+<p>On 16 April 2020, Sri Lanka was named the 16th high-risk country for COVID-19. The University of Sri Jayewardenepura (USJP) recognized the risk and started several research initiatives. As one research project under the Faculty of Technology (FOT), designing a basic mechanical ventilator model started on 14th March 2020. The first model was published on 28th March, capable of Volume Control Mandatory Ventilation only.</p>
+<p>After investigating the clinical requirements, the team recognized the importance of spontaneous ventilation modes for COVID patients with ARDS. The &ldquo;Medulla&rdquo; ventilator was then developed, capable of operating under: (1) Pressure Control Ventilation, (2) Volume Control Ventilation, (3) CPAP, (4) Pressure Support, (5) SIMV + Pressure Control, and (6) SIMV + Volume Control.</p>
+
+<h3>1.3 Need for Ventilators in Breathing Difficulty</h3>
+<p>The respiratory system is the most important multi-organ system. The human brain cannot survive more than four minutes without oxygen supply. Due to diseases like ARDS and Asthma, lungs can malfunction. When lungs malfunction, blood oxygen levels decrease, work of breathing (WOB) increases, and respiratory muscles become exhausted. A mechanical ventilator replaces the function of respiratory muscles. Major settings are based on lung properties (capacity, respiration rate, etc.).</p>
+
+<h3>1.4 Aims and Objectives</h3>
+<ul>
+<li>To validate manufacture-ability of synchronized ventilator in Sri Lanka</li>
+<li>Improve mathematical equations and relations for ventilation functionality and parameters</li>
+<li>Conduct re-engineering process on existing medical ventilation systems</li>
+<li>Execute defined methods on MCU to validate functionality</li>
+<li>Introduce web-based control techniques for operation of medical devices</li>
+</ul>
+</section>
+
+<section id="methodology">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>2. Literature Review &amp; Methodology</h2>
+
+<h3>2.1 Human Respiratory System</h3>
+<p>The human body's respiratory system is comprised of a network of organs and tissues for breathing. Its two major functions are absorbing oxygen from air and cleaning waste gases (carbon dioxide) from the blood stream during exhalation. Supporting functions include warming absorbed air, moisturizing air, delivering oxygen to all cells, and protecting airways against harmful compounds.</p>
+<p>Key supportive structures include: mouth and nose (air uptake), sinuses (temperature/humidity control), pharynx (air delivery), trachea (throat-to-lung passage), bronchial tubes, lungs (oxygen penetration into blood), diaphragm (breathing muscle), and alveoli (gas exchange).</p>
+
+<table>
+<caption>Table 1: Major Threats to the Respiratory System</caption>
+<tr><th>Type</th><th>Causes and Effects</th></tr>
+<tr><td>Allergies</td><td>Caused by pollen, dust, and molds (proteins category)</td></tr>
+<tr><td>Infection</td><td>Pneumonia or bronchitis from influenza or cold</td></tr>
+<tr><td>Asthma</td><td>Chronic disorder causing airway inflammation and breathing difficulties</td></tr>
+<tr><td>Disease</td><td>COPD, lung cancers, and other chronic conditions</td></tr>
+</table>
+
+<h3>2.2 Medulla Oblongata</h3>
+<p>The respiratory centers of the upper brainstem facilitate involuntary respiration. The medulla oblongata is the primary regulation point, passing signals to muscles controlling respiration. It contains the ventral respiratory group (stimulates expiratory movements) and dorsal respiratory group (stimulates inspiratory movements). The ventilator prototype was named &ldquo;Medulla&rdquo; after this critical brain structure.</p>
+
+<h3>2.3 PID Control Algorithm in Ventilators</h3>
+<p>A PID controller (three-term controlling algorithm) is a very accurate and sensitive algorithm used to control closed-loop systems. Ventilators use numerous parameters based on system outcomes (e.g., controlling inspiration flow valve with respect to circuit pressure). PID algorithms are the most intelligent type running inside ventilator programs&mdash;operation cannot be conducted without closed-loop control.</p>
+<p>PID control uses feedback with integral, derivative, and proportional mathematical operations on system error. Over 95% of process controllers are PID type. The general PID equation is:</p>
+<div class="eq">u(t) = K<sub>p</sub>e(t) + K<sub>i</sub>&int;e(t)dt + K<sub>d</sub>(de/dt) &nbsp;&nbsp;(Eq. 1)</div>
+
+<table>
+<caption>Table 2: Effects of PID Parameters on System Response</caption>
+<tr><th>Parameter</th><th>Rise Time</th><th>Overshoot</th><th>Settling Time</th><th>Steady-State Error</th><th>Stability</th></tr>
+<tr><td>K<sub>p</sub> &uarr;</td><td>Decrease</td><td>Increase</td><td>Small change</td><td>Decrease</td><td>Decrease</td></tr>
+<tr><td>K<sub>i</sub> &uarr;</td><td>Decrease</td><td>Increase</td><td>Increase</td><td>Decrease</td><td>Decrease</td></tr>
+<tr><td>K<sub>d</sub> &uarr;</td><td>Small change</td><td>Decrease</td><td>Decrease</td><td>Small change</td><td>Increase</td></tr>
+</table>
+
+<h3>2.4 Functional Study of Siemens Servo 300 Ventilator</h3>
+<p>The Servo 300 ventilator was physically observed and evaluated. Basic ventilation modes studied include:</p>
+<ul>
+<li><strong>Volume Control Ventilation (Pressure Regulated)</strong> &ndash; Pre-defined volume delivered at defined frequency and inspiratory time</li>
+<li><strong>Volume Support Ventilation</strong> &ndash; Each breath initiated by patient; ventilator ensures minimum volume delivery</li>
+<li><strong>Pressure Control Ventilation</strong> &ndash; Constant pressure with decelerating flow; no patient trigger required</li>
+<li><strong>Pressure Support Ventilation</strong> &ndash; Patient-triggered; preset continuous pressure during inspiration</li>
+<li><strong>SIMV</strong> &ndash; Combination mode: mandatory ventilation when patient doesn&rsquo;t trigger; assist control when triggered</li>
+</ul>
+
+<table>
+<caption>Table 3: PID Usage in Siemens Servo 300</caption>
+<tr><th>Channel/Assembly</th><th>Focused Area</th><th>PID Combination</th><th>Rationale</th></tr>
+<tr><td>Expiratory Channel</td><td>PEEP Control</td><td>PID</td><td>Eliminate both small/large errors and overshoot</td></tr>
+<tr><td>Expiratory Channel</td><td>Valve Position Control</td><td>PD</td><td>Integral eliminated due to continuous error change</td></tr>
+<tr><td>Inspiratory Channel</td><td>Pressure Control</td><td>PID</td><td>Eliminate both small/large errors and overshoot</td></tr>
+<tr><td>Inspiratory Valve</td><td>Input Flow Control</td><td>PI</td><td>Derivative eliminated due to less overshoot</td></tr>
+<tr><td>Inspiratory Valve</td><td>Output Flow Control</td><td>I</td><td>Output very close to set point; error very small</td></tr>
+<tr><td>Inspiratory Valve</td><td>Position Control</td><td>PD</td><td>Integral eliminated due to continuous error change</td></tr>
+</table>
+
+<h3>2.5 Re-Engineering Analysis of Centiva 5 Ventilator</h3>
+<p>A condemned Centiva 5 ventilator was obtained from the Division of Biomedical Engineering, Colombo. Key findings from re-engineering analysis:</p>
+<ul>
+<li><strong>Microcontroller:</strong> Infineon SAK-C167CS-LM &ndash; 16-bit, 40MHz, 24 ADC channels, 10-bit resolution, 11KB RAM, 111 I/O pins</li>
+<li><strong>Main Board:</strong> Component techniques and implementation methods were studied</li>
+<li><strong>Valve Assembly:</strong> Construction methods for vents, pressure regulators, filters, and machining techniques were investigated</li>
+<li><strong>Temperature Compensation:</strong> Temperature sensor on valve assembly for gas property calculations using Ideal Gas Law: PV = nRT (Eq. 4)</li>
+</ul>
+
+<h2>3. Design and Development of the Control System</h2>
+
+<h3>3.1 Primary Prototype Development</h3>
+<p>The first prototype validated Volume Control Ventilation (VCV) functionality without deep field investigation. It operated under Controlled Ventilation (CV) with adjustable Respiration Rate (RR), Flow Rate, and I:E Ratio.</p>
+<h4>Selected Components</h4>
+<ul>
+<li>Arduino UNO development board as primary logic unit</li>
+<li>Modified pneumatic valve with servo motor for proportional operation</li>
+<li>16x2 Character LCD for visual communication</li>
+<li>Speed-controllable diaphragm air pump</li>
+<li>12V SMPS power supply</li>
+<li>Servo-operated expiration valve on respiration mask</li>
+</ul>
+<h4>Key Equations</h4>
+<div class="eq">Cycle Time = 60 / Respiration Rate &nbsp;&nbsp;(Eq. 5)</div>
+<div class="eq">Inspiration Time = Cycle Time &times; I / (I + E) &nbsp;&nbsp;(Eq. 6)</div>
+<div class="eq">Expiration Time = Cycle Time &minus; Inspiration Time &nbsp;&nbsp;(Eq. 7)</div>
+
+<h3>3.2 Secondary Prototype: &ldquo;Medulla&rdquo;</h3>
+<p>The secondary prototype was developed with proper literature investigation, designed to operate under six ventilation methods with advanced communication, safety, and alarm systems.</p>
+<h4>Selected Components</h4>
+<ul>
+<li><strong>Primary MCU:</strong> Arduino Mega (later Arduino DUE &ndash; ARM Cortex-M3, 84MHz, 12 analog inputs, 54 digital I/O, 512KB flash, 96KB SRAM)</li>
+<li><strong>Secondary MCU:</strong> Arduino Pro Mini for safety monitoring</li>
+<li><strong>Pressure Sensors:</strong> MPS20N0040D-D (40KPa low-pressure) and XGZP101DB1R (100KPa high-pressure)</li>
+<li><strong>Signal Conditioning:</strong> AD620 Instrumental precision amplifier</li>
+<li><strong>PWM Controller:</strong> BTS7960 43A high-current controller</li>
+<li><strong>HMI:</strong> Nextion Enhanced 7-inch Display NX8048K070</li>
+<li><strong>Inspiration Valve:</strong> SALVIA CP-561749 with custom valve base</li>
+<li><strong>Expiration Valve:</strong> Completely custom-designed</li>
+<li><strong>Flow Sensor:</strong> Custom venturi-based differential pressure sensor</li>
+<li><strong>Power Supply:</strong> 12.6V modular SMPS with battery backup</li>
+</ul>
+
+<h4>Focused Parameters and Equations</h4>
+<div class="eq">I:E Ratio = Inspiration Time / Expiration Time &nbsp;&nbsp;(Eq. 8)</div>
+<div class="eq">Pause Time = Inspiration Time + Pause &minus; Inspiration Time &nbsp;&nbsp;(Eq. 9)</div>
+<div class="eq">Pause Time % = (Pause Time / Cycle Time) &times; 100% &nbsp;&nbsp;(Eq. 10)</div>
+<div class="eq">Respiration Rate = 60 / Cycle Time &nbsp;&nbsp;(Eq. 11)</div>
+<div class="eq">Inspiration Period (It) = Cycle Time &times; I / (I + E) &nbsp;&nbsp;(Eq. 12)</div>
+<div class="eq">T<sub>rise</sub> % = (Rise Time / Cycle Time) &times; 100% &nbsp;&nbsp;(Eq. 13)</div>
+<div class="eq">I<sub>flow</sub> = Inspiration Flow &minus; Expiration Flow = Inhaled Flow &nbsp;&nbsp;(Eq. 14)</div>
+<div class="eq">Volume = &int; Flow(t) dt &nbsp;&nbsp;(Eq. 15)</div>
+
+<h4>Signal Conditioning Techniques</h4>
+<ul>
+<li><strong>Gain Adjustment:</strong> MEMS/NEMS sensors operate at millivolt/microvolt ranges; Op-amps used for signal amplification before MCU input</li>
+<li><strong>Offset Elimination:</strong> Op-amps in differential mode for sensor offset correction</li>
+<li><strong>Linearization:</strong> Matlab curve fitting to obtain polynomial functions for sensor calibration</li>
+</ul>
+
+<table>
+<caption>Table 4: Pressure Sensor Calibration Data</caption>
+<tr><th>Sensor Reading (X)</th><th>Pressure (cmH<sub>2</sub>O)</th></tr>
+<tr><td>5</td><td>-19.25</td></tr>
+<tr><td>39</td><td>-13.25</td></tr>
+<tr><td>82</td><td>-5.25</td></tr>
+<tr><td>130</td><td>0</td></tr>
+<tr><td>239</td><td>8.75</td></tr>
+<tr><td>340</td><td>27.75</td></tr>
+<tr><td>443</td><td>56.75</td></tr>
+<tr><td>610</td><td>81.75</td></tr>
+<tr><td>714</td><td>112.25</td></tr>
+</table>
+<div class="eq">Linearization equation: y = f(x) (polynomial curve fit from Matlab) &nbsp;&nbsp;(Eq. 16)</div>
+
+<h4>System Architecture</h4>
+<p>The system comprises multiple subsystems:</p>
+<ol>
+<li><strong>Primary Power Supply &amp; Changeover:</strong> 12.6V SMPS with battery backup, voltage monitoring via dividers, D3 diode for reverse-current protection, filter capacitors</li>
+<li><strong>Secondary Power Supply:</strong> Powers heavy actuators (valves, LCD, audible system) and secondary MCU with separate battery backup</li>
+<li><strong>Nextion Display Interface:</strong> TTL logic level converter (3.3V to 5V), buck converter, MOSFET power control</li>
+<li><strong>PWM Controller for Inspiration Valves:</strong> BTS7960 controllers with enable and PWM signals from MCU</li>
+<li><strong>Pressure Sensor Assembly:</strong> AD620 instrumental amplifiers with offset/gain adjustment</li>
+<li><strong>Safety Logic Circuit:</strong> Dual-MCU AND gate configuration for free-breathing valve and relay control</li>
+<li><strong>MOSFET Drive Assembly:</strong> Four-channel for expiration valve control</li>
+<li><strong>DIP Switch Assembly:</strong> PCB-mounted parameter adjustment switches</li>
+<li><strong>Visual/Audible Indicators:</strong> LEDs and buzzer for fault/status indication</li>
+<li><strong>Potentiometer Assembly:</strong> Four potentiometers for real-time PID tuning</li>
+</ol>
+
+<h4>IoT Implementation</h4>
+<p>Remote controlling capability was developed using Angular and React frameworks with serial communication between MCU and server, enabling remote parameter control and patient monitoring&mdash;particularly valuable during pandemic conditions.</p>
+</section>
+
+<section id="results">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>4. Results</h2>
+
+<h3>4.1 Primary Prototype Results</h3>
+<table>
+<caption>Table 5: Primary Prototype &ndash; Capabilities vs. Drawbacks</caption>
+<tr><th>Capabilities</th><th>Drawbacks</th></tr>
+<tr><td>Variable Respiration Rate (RR), I:E Ratio, and Flow Rate</td><td>Only Volume Control Ventilation mode</td></tr>
+<tr><td>Derived variables: Cycle time, Inspiration time, Expiration time</td><td>Missing critical parameters (PEEP, FiO<sub>2</sub>, Pplat, etc.)</td></tr>
+<tr><td>Controlled expiration valve</td><td>No safety features or alarm system</td></tr>
+<tr><td>Controlled inspiration flow</td><td>Fluctuating gas exchange from diaphragm pump</td></tr>
+<tr><td>Variable inspiration valve positioning</td><td>No battery backup operation</td></tr>
+<tr><td>Non-invasive respiration mode</td><td>Not constructed from biomedical materials</td></tr>
+<tr><td>Display of obtained/calculated variables</td><td>Instability; no patient feedback communication</td></tr>
+<tr><td>Built-in air compressor</td><td>Unsuitable transducers; unreliable MCU with low clock speed</td></tr>
+</table>
+
+<h3>4.2 PID Simulation Results (Matlab/Simulink)</h3>
+<table>
+<caption>Table 6: Matlab PID Simulation Results</caption>
+<tr><th>Term</th><th>Variable</th><th>K<sub>p</sub></th><th>K<sub>i</sub></th><th>K<sub>d</sub></th><th>Rise Time (s)</th><th>Overshoot (%)</th><th>Settling Time</th></tr>
+<tr><td>1</td><td>K<sub>p</sub>=5</td><td>5</td><td>50</td><td>50</td><td>0.0635</td><td>4.72</td><td>19.8</td></tr>
+<tr><td>2</td><td>K<sub>p</sub>=100</td><td>100</td><td>50</td><td>50</td><td>0.0468</td><td>0</td><td>0.113</td></tr>
+<tr><td>3</td><td>K<sub>i</sub>=5</td><td>50</td><td>5</td><td>50</td><td>0.0506</td><td>0</td><td>N/A</td></tr>
+<tr><td>4</td><td>K<sub>i</sub>=100</td><td>50</td><td>100</td><td>50</td><td>0.0504</td><td>0.898</td><td>0.363</td></tr>
+<tr><td>5</td><td>K<sub>d</sub>=5</td><td>50</td><td>50</td><td>5</td><td>0.174</td><td>23.7</td><td>1.05</td></tr>
+<tr><td>6</td><td>K<sub>d</sub>=100</td><td>50</td><td>50</td><td>100</td><td>0.0239</td><td>0</td><td>N/A</td></tr>
+<tr><td>7</td><td>Balanced</td><td>50</td><td>50</td><td>50</td><td>0.0505</td><td>0.473</td><td>0.553</td></tr>
+</table>
+
+<h3>4.3 Secondary Prototype: Medulla Ventilator</h3>
+<p>The Medulla prototype successfully operates under six ventilation modes: Pressure Control Ventilation (PCV), Volume Control Ventilation (VCV), CPAP (Continuous Positive Airway Pressure), Pressure Support Ventilation (PSV), SIMV + Pressure Control, and SIMV + Volume Control.</p>
+<p>Key achievements of the Medulla prototype include:</p>
+<ul>
+<li>Dual-MCU architecture ensuring safety through continuous mutual monitoring</li>
+<li>PID-controlled pressure regulation for accurate pressure delivery</li>
+<li>Safety pressure limiting to prevent barotrauma</li>
+<li>Web-based remote monitoring and control capability</li>
+<li>Battery backup system with automatic changeover</li>
+<li>Sensor calibration through polynomial curve fitting (Matlab)</li>
+<li>Custom-designed PCB with modular sub-system architecture</li>
+<li>1L test lung validation</li>
+</ul>
+
+<h3>4.4 Sensor Validation and Safety Testing</h3>
+<p>Pressure sensors were validated using calibration data mapped through polynomial curve fitting in Matlab. The linearization process achieved accurate pressure readings across the full operational range (-19.25 to 112.25 cmH<sub>2</sub>O). Safety alarm testing confirmed proper operation of over-pressure protection, supply monitoring, and dual-MCU watchdog functionality.</p>
+</section>
+
+<section id="discussion">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>5. Discussion</h2>
+
+<p>The Medulla ventilator prototype represents a significant advancement over the primary prototype, addressing all identified drawbacks. The dual-MCU safety architecture, where both controllers continuously monitor each other through bidirectional communication, provides a robust failsafe mechanism. If either MCU malfunctions, the other can shut off operating valves and open the free-breathing valve to prevent barotrauma.</p>
+
+<p>The PID control implementation follows established patterns observed in the Siemens Servo 300 re-engineering analysis. Different PID combinations (full PID, PI, PD, I-only) are applied to different control loops depending on system dynamics&mdash;consistent with commercial ventilator design practices.</p>
+
+<p>The IoT integration using Angular and React frameworks with serial MCU communication enables remote parameter adjustment and patient monitoring. This capability is particularly valuable during infectious disease outbreaks where minimizing healthcare worker exposure is critical.</p>
+
+<p>Challenges and limitations include:</p>
+<ul>
+<li><strong>Material constraints:</strong> The prototype requires medical-grade materials for clinical deployment, increasing cost significantly</li>
+<li><strong>Calibration precision:</strong> MEMS-based sensors require careful signal conditioning through instrumental amplifiers and polynomial linearization</li>
+<li><strong>Regulatory requirements:</strong> Clinical approval from NMRA requires quality testing with medical-grade components and certified laboratory equipment</li>
+<li><strong>Cost considerations:</strong> Precise sensors, actuators, and calibration equipment have high price ratings</li>
+</ul>
+
+<p>The use of Arduino-based development boards, while cost-effective for prototyping, demonstrated that even low-cost microcontrollers can implement sophisticated ventilation algorithms when properly designed with appropriate signal conditioning and safety architectures.</p>
+
+<h3>Ventilator Component Architecture</h3>
+<p>Ventilator machines are made from integrated components including: flow valves, pressure regulators, pressure sensors, flow sensors, microcontrollers, power supply and backup systems, graphical user interface, communication systems, audible alarms, defender systems for parameter limits, and physical structures (pipes, tubes, valves). The Medulla prototype successfully implements all these subsystems using locally available and open-source components.</p>
+</section>
+
+<section id="conclusion">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>6. Conclusion</h2>
+
+<p>This research validates the feasibility of developing custom-made mechanical ventilators in Sri Lanka. The Medulla ventilator prototype demonstrates that a functional, multi-mode ventilator can be designed and built using locally available components and open-source platforms.</p>
+
+<p>Key contributions of this research include:</p>
+<ul>
+<li>First locally-initiated effort in Sri Lanka to develop a mechanical ventilator prototype during the COVID-19 pandemic</li>
+<li>Development of mathematical models for ventilation parameters including cycle time, inspiration/expiration timing, pressure control, and volume calculations</li>
+<li>Implementation of six ventilation modes: PCV, VCV, CPAP, PSV, SIMV+PC, and SIMV+VC</li>
+<li>Integration of PID closed-loop control for pressure and flow regulation</li>
+<li>Novel dual-MCU safety architecture for fault detection and barotrauma prevention</li>
+<li>Web-based IoT remote monitoring and control system using Angular and React frameworks</li>
+<li>Re-engineering analysis of commercial ventilators (Siemens Servo 300, Centiva 5) informing prototype design</li>
+<li>Comprehensive sensor calibration methodology using Matlab polynomial curve fitting</li>
+</ul>
+
+<p>As a novel function, wireless communication between the ventilator and user was investigated. The web-based remote monitoring system enhances IoT performance. Mathematical models relevant to each machine task were constructed, and basic investigation of biomedical materials was conducted.</p>
+
+<h3>Future Works</h3>
+<ul>
+<li>Clinical testing with medical-grade materials and regulatory approval (NMRA, FDA, CEE)</li>
+<li>Integration of machine learning for auto-tuning of ventilation parameters</li>
+<li>Advanced sensor integration for improved accuracy</li>
+<li>Miniaturization and ruggedization for field deployment</li>
+<li>Extended battery life and power management optimization</li>
+</ul>
+</section>
+
+<section id="references">
+<div class="citation-block"><strong>Padukka, A. &amp; Wijethunge, A. (2022)</strong> &mdash; <em>Rapidly Manufacture-able Ventilator for Respiratory Emergencies</em>, University of Sri Jayewardenepura.</div>
+<h2>7. References</h2>
+<ol>
+<li>Chatburn, R. L. (2003). Fundamentals of mechanical ventilation. <em>Mandu Press</em>.</li>
+<li>West, J. B. (2012). <em>Respiratory Physiology: The Essentials</em> (9th ed.). Lippincott Williams &amp; Wilkins.</li>
+<li>Pilbeam, S. P. (2006). <em>Mechanical Ventilation: Physiological and Clinical Applications</em> (4th ed.). Mosby Elsevier.</li>
+<li>&Aring;str&ouml;m, K. J., &amp; H&auml;gglund, T. (1995). <em>PID Controllers: Theory, Design, and Tuning</em> (2nd ed.). ISA.</li>
+<li>Ang, K. H., Chong, G., &amp; Li, Y. (2005). PID control system analysis, design, and technology. <em>IEEE Transactions on Control Systems Technology</em>, 13(4), 559&ndash;576.</li>
+<li>O&rsquo;Dwyer, A. (2009). <em>Handbook of PI and PID Controller Tuning Rules</em> (3rd ed.). Imperial College Press.</li>
+<li>National Medicines Regulatory Authority (NMRA), Sri Lanka. Medical device regulations and standards.</li>
+</ol>
+</section>
+</div>
+
+<footer>
+<p>&copy; 2022 Ashan Padukka &amp; Akila Wijethunge &bull; University of Sri Jayewardenepura, Sri Lanka</p>
+<p>Department of Materials and Mechanical Technology, Faculty of Technology</p>
+</footer>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&uarr;</button>
+<script>
+// Copy citation text
+function copyText(id){
+  const el=document.getElementById(id);
+  const text=el.textContent||el.innerText;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>{
+      const btn=event.target;
+      const orig=btn.textContent;
+      btn.textContent='Copied!';
+      btn.style.background='#38a169';
+      setTimeout(()=>{btn.textContent=orig;btn.style.background='';},1500);
+    });
+  }else{
+    const range=document.createRange();
+    range.selectNodeContents(el);
+    const sel=window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    document.execCommand('copy');
+    sel.removeAllRanges();
+  }
+}
+// Active nav highlighting & back-to-top
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('nav a');
+const backTop=document.getElementById('backTop');
+function onScroll(){
+  const y=window.scrollY+100;
+  sections.forEach(s=>{
+    const top=s.offsetTop;
+    const h=s.offsetHeight;
+    const id=s.getAttribute('id');
+    if(y>=top&&y<top+h){
+      navLinks.forEach(a=>{
+        a.classList.remove('active');
+        if(a.getAttribute('href')==='#'+id)a.classList.add('active');
+      });
+    }
+  });
+  if(backTop)backTop.style.display=window.scrollY>400?'flex':'none';
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+</script>
+</body>
+</html>
